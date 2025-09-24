@@ -1,0 +1,137 @@
+// 変数 定義を全て上に移動
+@use "sass:map";
+$breakpoints: (
+  sm: "screen and (max-width: 600px)",
+  md: "screen and (min-width:768px)",
+  lg: "screen and (min-width:900px)",
+  xl: "screen and (min-width:1200px)",
+);
+
+
+// mixin定義@mixin mq($breakpoints: md) {左上と右下を合わせる$breakpointsでも良い
+//   @media #{map.get($breakpoints,$breakpoints)} {
+@mixin mq($key: md) {
+  @media #{map.get($breakpoints,$key)} {
+    @content;
+  }
+}
+
+
+
+$main-color: #3EA1D1;
+$text-color: #333;
+$font-base: "Noto Serif JP",serif;
+// $font-family: "Noto Serif JP", sans-serif;
+$header-height-sp: 60px;
+$header-height-pc: 70px;
+
+
+
+body {
+font-family: $font-base;
+color: $text-color;
+font-size: 16px;
+line-height: 170%;
+font-weight: 300;
+
+}
+
+
+.inner {
+  padding-inline: 15px;
+  
+
+}
+.header {
+    height: $header-height-sp;
+    background-color: #77c7af39;
+
+}
+
+.header__inner {
+  height: inherit;
+  display: flex;
+  
+  justify-content: space-between;
+  align-items: center;
+ 
+}
+
+
+
+.header__logo {
+   margin: 0 !important; // 一時的に!importantで強制適用
+  padding: 0 !important;
+ 
+  a{
+    img{
+      // padding-top: 19px;
+      width: 120px;
+      display: block;
+    }
+  }
+
+}
+
+.header__icon {
+  width: 50px;
+  height: 50px;
+ 
+ 
+  background: red;
+ 
+}
+
+.drawer-icon {
+width: 30px;
+height: 18px;
+position: relative;
+
+}
+
+.drawer-icon__bar {
+  width: 30px;
+height: 2px;
+position: absolute;
+background: $main-color;
+left: 0;
+
+&:nth-child(1) {
+  top: 0;
+  
+}
+&:nth-child(2) {
+  top: 8px;
+  
+}
+&:nth-child(3) {
+  top: 16px;
+  
+  
+}
+
+
+}
+
+.header__nav {
+  background: $main-color;
+  width: 270px;
+  height: calc(100% - $header-height-sp);
+  position:  fixed;
+  right: 0;
+  top: $header-height-sp;
+
+}
+
+.header__lists {
+
+}
+
+.header__list {
+
+}
+
+.header__link {
+
+}
+
